@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — Quiz App</title>
+<meta name="description" content="A small quiz app by Amer Karim: pick a category, answer, and see the score.">
+<meta name="author" content="Amer Karim">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141b2c'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%237dd3fc' font-family='sans-serif'%3E%3F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <span class="mark" aria-hidden="true">AK</span>
+    <div>
+      <p class="brand">Amer Karim</p>
+      <p class="tagline">Quiz App</p>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="Switch colour theme" title="Switch theme">◐</button>
+  </header>
+
+  <main>
+    <!-- start -->
+    <section class="screen is-active" id="screenStart" aria-labelledby="startTitle">
+      <h1 id="startTitle">Pick a category and start</h1>
+      <p class="sub">Questions are drawn at random from the bank. You get one answer per question and a score at the end.</p>
+
+      <div class="field">
+        <span class="field-label" id="catLabel">Category</span>
+        <div class="chips" id="categories" role="radiogroup" aria-labelledby="catLabel"></div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="count">Questions count</label>
+        <select id="count">
+          <option value="5">5 questions</option>
+          <option value="10" selected>10 questions</option>
+          <option value="15">15 questions</option>
+          <option value="20">20 questions</option>
+        </select>
+      </div>
+
+      <p class="bank-note" id="bankNote"></p>
+      <button class="btn btn-primary" id="startBtn">Start quiz</button>
+    </section>
+
+    <!-- quiz -->
+    <section class="screen" id="screenQuiz" aria-labelledby="qText">
+      <div class="quiz-head">
+        <span class="pill" id="qMeta">Question 1 of 10</span>
+        <span class="pill pill-time" id="timer">0:00</span>
+      </div>
+      <div class="progress" role="progressbar" aria-labelledby="qMeta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <i id="progressFill"></i>
+      </div>
+      <h2 id="qText" class="q-text">Question</h2>
+      <div class="options" id="options" role="group" aria-labelledby="qText"></div>
+      <div class="quiz-actions">
+        <button class="btn btn-ghost" id="quitBtn" type="button">Quit</button>
+        <button class="btn btn-primary" id="nextBtn" type="button" disabled>Next question</button>
+      </div>
+      <p class="feedback" id="feedback" role="status"></p>
+    </section>
+
+    <!-- result -->
+    <section class="screen" id="screenResult" aria-labelledby="resTitle">
+      <h1 id="resTitle">Your result</h1>
+      <div class="score-ring" id="scoreRing" aria-hidden="true"><span id="scorePct">0%</span></div>
+      <p class="score-line" id="scoreLine"></p>
+      <div class="review" id="review"></div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="againBtn">Play again</button>
+        <button class="btn btn-ghost" id="homeBtn">Change category</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Built with plain HTML, CSS and JavaScript by Amer Karim.</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
