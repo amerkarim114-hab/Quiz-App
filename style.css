@@ -213,3 +213,28 @@ body {
     animation-duration: .001ms !important;
   }
 }
+
+/* site header with the author's name */
+.site-topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 18px;
+  background: #fff;
+  border-bottom: 1px solid #e6ecf5;
+  border-radius: 12px 12px 0 0;
+}
+
+.site-brand {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #0f1b2d;
+}
+
+.site-sub {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7b8aa1;
+}
