@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quiz-app-gold-sigma-44.vercel.app/sitemap.xml
